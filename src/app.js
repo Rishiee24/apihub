@@ -18,6 +18,7 @@ import morganMiddleware from "./logger/morgan.logger.js";
 import { initializeSocketIO } from "./socket/index.js";
 import { ApiError } from "./utils/ApiError.js";
 import { ApiResponse } from "./utils/ApiResponse.js";
+import userBookRouter from "./routes/apps/book.routes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -179,6 +180,9 @@ app.use("/api/v1/public/dogs", dogRouter);
 app.use("/api/v1/public/cats", catRouter);
 app.use("/api/v1/public/youtube", youtubeRouter);
 app.use("/api/v1/public/stocks", stockRouter);
+
+app.use("/api/v1/books", userBookRouter);
+
 
 // * App apis
 app.use("/api/v1/users", userRouter);
